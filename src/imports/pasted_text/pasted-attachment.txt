@@ -1,0 +1,387 @@
+Build a complete multi-page web app called "Matcha" — a Hinge-style 
+influencer-brand matching platform. Design and build all pages EXCEPT 
+the landing page. Use the exact design system below throughout.
+
+═══════════════════════════════════════
+DESIGN SYSTEM
+═══════════════════════════════════════
+
+COLORS
+- #ffffff — white, brand side backgrounds
+- #111827 — ink, headlines, dark buttons
+- #3d6b45 — forest green, brand primary
+- #a3c4a8 — sage, secondary green
+- #f0f0ed — mist, card surfaces
+- #fafafa — off-white, page backgrounds
+- #e5e7eb — border light
+- #c084fc — violet, creator primary
+- #34d399 — emerald, match/success/payout
+- #0d0d0d — void, creator dark backgrounds
+- #1c1c1e — card dark, swipe surfaces
+- #111318 — creator section bg
+- #1c1e26 — creator card bg
+- #2a2d38 — creator card border
+
+TYPOGRAPHY
+- Syne 800: all headings, tracking -0.04em, line-height 0.93
+- DM Mono 400/500: all labels, tags, nav links, badges — always uppercase, 
+  letter-spacing 0.1-0.2em, tiny sizes (0.52-0.68rem)
+- DM Sans 300/400: body text, line-height 1.8
+- Section tags always prefixed with "// "
+
+SHARED ELEMENTS
+Logo: "mat" in #3d6b45 + "cha" in #c084fc, Syne 800, text-xl
+Buttons:
+- Primary dark: bg #111827, white text, DM Mono uppercase
+- Primary forest: bg #3d6b45, white text, DM Mono uppercase  
+- Primary violet: bg #c084fc, dark text, DM Mono uppercase font-bold
+- Outlined: white bg, border #e5e7eb, muted text
+All buttons: no border-radius OR subtle rounding (2-4px max)
+
+Cards (brand side): white bg, border #e5e7eb, subtle hover lift
+Cards (creator side): bg #1c1e26, border #2a2d38, rounded-2xl
+
+ANIMATIONS
+- All cards: 3D mouse-tracking tilt (rotateX/rotateY spring physics)
+- Page load: staggered fade+slideUp (opacity 0→1, y 24→0)
+- Modals: spring scale 0.94→1 + opacity 0→1
+- Tab switches: crossfade AnimatePresence
+- Lists: staggered children reveal with 60ms delays
+- Buttons: scale 1.02 hover, scale 0.97 tap
+
+═══════════════════════════════════════
+PAGE 1: BRAND DASHBOARD — /dashboard
+═══════════════════════════════════════
+
+STICKY TOP NAV (white, border-bottom #e5e7eb):
+- Left: matcha logo + nav tabs (Dashboard · Campaigns · Matches · Analytics)
+  Active tab: bg #f0fdf4, text #3d6b45, rounded
+  Inactive: text #9ca3af, hover text #111827
+- Right: notification bell icon with violet unread count badge (3) 
+  + "+ new campaign" button (bg #3d6b45, white, rounded)
+  + avatar circle (bg #111827, white initials "NK")
+
+PAGE HEADER (below nav, px-8 pt-8 pb-0):
+- "// brand dashboard" in DM Mono muted gray tiny
+- "Good morning, Nike." Syne 800 2rem — "Nike." in forest green
+
+STATS ROW (4 equal cards, gap-3, mb-7):
+Each card: white bg, border #e5e7eb, p-4, hover lifts 2px
+- Card 1: "active campaigns" label, "3" in #3d6b45 Syne 800 1.75rem, "+1 this week" sage tiny
+- Card 2: "total matches" label, "18" in #c084fc Syne 800 1.75rem, "+5 this week" sage tiny
+- Card 3: "total spent" label, "$19.7k" in #111827 Syne 800 1.75rem, "across 4 camps" sage tiny
+- Card 4: "avg match rate" label, "68%" in #34d399 Syne 800 1.75rem, "above avg" sage tiny
+
+ANALYTICS CHART (white bg, border, p-5, mb-7):
+- Header: "// analytics overview" muted mono + "Campaign Performance" Syne 800 1.1rem
+- Right of header: 3 filter tabs "7d / 30d / 90d" — active = bg #111827 white, inactive = outlined
+- Bar chart area h-[120px]:
+  7 groups of 2 bars each (w1 through w7)
+  Left bar (mist #f0f0ed) = applicants
+  Right bar (forest #3d6b45) = matches
+  Bars animate height from 0 on mount
+  Heights proportional to data: matches [2,5,3,8,6,4,9], apps [8,18,12,28,22,15,34]
+- Bottom border separates chart from legend
+- Legend bottom-right: two colored squares + "matches" and "applicants" labels
+
+CAMPAIGNS TABLE (white bg, border):
+- Header: "// campaigns" mono + "Active Campaigns" Syne 800
+  Right: filter tabs "all / live / draft / closed"
+- Column row (bg #fafafa): campaign / budget / matches / applied / deadline / status
+  All DM Mono uppercase tiny muted
+- Data rows (5 campaigns):
+  Campaign 1: Nike Running 2025 · Sport/Fitness · $4,200 · 3 matches · 12 applied · Mar 28 · LIVE badge
+  Campaign 2: Zara Spring Drop · Fashion/Lifestyle · $3,500 · 5 matches · 21 applied · Apr 2 · LIVE badge
+  Campaign 3: Oatly Recipe Series · Food/Wellness · $2,800 · 0 matches · 0 applied · Apr 10 · DRAFT badge
+  Campaign 4: Apple Music Drop · Music/Culture · $6,000 · 8 matches · 34 applied · Mar 15 · CLOSED badge
+  Campaign 5: Glossier Beauty Edit · Beauty/Skincare · $3,200 · 2 matches · 9 applied · Apr 5 · LIVE badge
+  Row hover: bg #f9fafb
+  Each row: campaign title (Syne 800) + niche (mono muted) / budget in forest / 
+  matches / applied / deadline in mono gray / StatusBadge + "view →" dark button
+- Table footer: "{n} campaigns" left + "+ post new campaign" outlined forest right
+
+NOTIFICATION DROPDOWN (appears on bell click, absolute right-0, w-[320px]):
+- Header: "// notifications" + "3 unread" violet
+- 5 notification rows with colored dot (green=unread, gray=read):
+  "@sarah.creates matched your Nike campaign — 2m ago" (unread)
+  "@mike.vlogs matched your Zara campaign — 18m ago" (unread)
+  "14 new applicants on Apple Music Drop — 1h ago" (unread)
+  "Glossier campaign deliverable submitted — 3h ago" (read)
+  "Your Oatly campaign draft is ready to launch — 5h ago" (read)
+
+POST CAMPAIGN MODAL (full overlay, backdrop blur):
+Centered white panel, max-w-[560px], no border-radius
+- Header: "// new campaign" mono + "Post a Campaign" Syne 800
+  Right: step indicator (2 filled/unfilled bars) + ✕ close
+- STEP 1 fields:
+  Campaign Title text input (full width)
+  Niche dropdown + Content Type dropdown (2-col grid)
+  Budget input + Min Followers input (2-col grid)
+  "next — add brief →" full-width dark button
+- STEP 2 fields:
+  Campaign Brief textarea (5 rows)
+  Deadline date picker
+  Preview pill (green bg): dot + "title · niche · $budget"
+  Back button (outlined) + "launch campaign ✓" forest button (2:1 ratio)
+- Step transitions: slide in from right
+
+═══════════════════════════════════════
+PAGE 2: CREATOR SWIPE FEED — /creator
+═══════════════════════════════════════
+
+FULL DARK LAYOUT: bg #0d0d0d, min-h-screen
+
+TOP NAV (bg #0d0d0d, border-bottom #1e1e1e):
+- Left: matcha logo (white text versions) 
+- Center: filter chips row
+  "All" chip active (bg #c084fc, dark text)
+  "Fashion" "Sport" "Food" "Beauty" "Music" chips inactive (bg #1c1c1e, #555 text, border #2a2a2a)
+  Chips: rounded-full, DM Mono uppercase tiny, px-3 py-1
+- Right: earnings badge "↑ $12,400 earned" in emerald + avatar circle
+
+MAIN SWIPE AREA (centered, py-8):
+Card stack (relative, w-[360px] mx-auto):
+  Background cards (2): absolute, translateY 8/16px, scale 0.96/0.92, opacity 0.5/0.25
+  bg #1c1c1e border #2a2a2a rounded-[20px]
+  
+  TOP SWIPE CARD (bg #1c1e26, border #2a2d38, rounded-[20px], p-6, w-[360px]):
+  - Brand name: "NIKE RUNNING" DM Mono violet uppercase tiny tracking-wide
+  - Title: "30s Lifestyle Reel" Syne 800 1.4rem white leading-tight
+  - Payout: "$4,200" Syne 800 2.5rem emerald leading-none
+  - "total payout" DM Mono muted tiny uppercase
+  - Divider border-t #2a2d38 my-3
+  - Tag pills row: "Sport / Fitness" + "500K min" + "Instagram Reel"
+    Pills: bg #25272f, border #2a2d38, DM Mono tiny, #8a8f9e text, rounded-full
+  - Brief text: short campaign description, DM Sans 300 tiny #666
+  - Divider border-t #2a2d38 my-3
+  - Detail rows:
+    "DELIVERABLES" left muted mono + "3 Instagram posts" right #8a8f9e
+    "TIMELINE" left muted mono + "2 weeks" right #8a8f9e
+  - Action buttons (full width, flex, gap-2, mt-4):
+    Skip: bg #25272f, border #2a2d38, rounded-xl, "skip ✕" Syne 800 gray
+    Accept: bg #c084fc, rounded-xl, "accept ✓" Syne 800 dark
+  
+  Swipe accept: card flies right + rotates 8deg, emerald match overlay appears
+  Swipe skip: card flies left + rotates -8deg
+  Next card slides up from stack
+
+MATCH OVERLAY (on accept):
+  Covers card: bg #0d0d0d/90 rounded-[20px]
+  Pulsing emerald circle + "✓" 
+  "It's a Match!" Syne 800 1.5rem emerald
+  "@brand accepted you" DM Mono muted
+
+STATS BAR (below card, flex, gap-8, justify-center, mt-6):
+  "8" remaining · "3" accepted today · "$2,800" earned today
+  Each: value Syne 800 1.2rem (white/emerald/emerald) + DM Mono muted label below
+
+DEALS GRID (below stats, max-w-[1100px], grid-cols-3, gap-3, mt-8):
+6 smaller deal cards (bg #1c1c1e, border #2a2a2a, rounded-xl, p-4):
+  - Brand mono violet tiny
+  - Title Syne 800 0.95rem white
+  - Payout Syne 800 1.3rem emerald
+  - Two tag pills
+  - "quick accept →" button: bg transparent, border #c084fc, violet text, 
+    rounded-lg, full-width, hover fills violet
+  - Tilt 3D hover effect
+
+═══════════════════════════════════════
+PAGE 3: MATCHES + CHAT — /matches
+═══════════════════════════════════════
+
+LAYOUT: full-height split (no scroll on outer container)
+Left panel 320px fixed + right panel flex-1
+
+LEFT PANEL (white, border-right #e5e7eb, flex flex-col, h-screen):
+- Header (px-4 py-3.5, border-bottom):
+  "// matches" DM Mono muted + count badge "18" in forest pill
+- Search bar (px-4 py-2.5, border-bottom):
+  Input: "search matches..." placeholder, border #e5e7eb, rounded, DM Mono tiny
+- Filter tabs (px-4 py-2, border-bottom):
+  "all / pending / active / completed" — active = forest text + underline
+- Match list (overflow-y-auto, flex-1):
+  8 match items, each:
+  - Left border 3px forest if active/selected, transparent if not
+  - Avatar circle (bg #f0fdf4, forest initials, 36px) 
+  - Campaign title Syne 800 0.85rem ink + brand name mono muted tiny
+  - Payout in forest mono tiny right-aligned
+  - Last message preview: DM Sans 300 0.7rem gray, truncated
+  - Timestamp mono tiny muted bottom-right
+  - Unread dot: 6px violet circle left of avatar if unread
+  - Hover: bg #f9fafb
+  - Active: bg #f0fdf4, left border forest
+
+RIGHT PANEL (bg #fafafa, flex flex-col, h-screen):
+CHAT HEADER (white, border-bottom, px-6 py-3.5, flex, items-center):
+  - Avatar + campaign name Syne 800 1rem + brand name mono muted
+  - Right: StatusBadge "active" + payout in forest mono + "view brief" outlined button
+
+CHAT THREAD (flex-1, overflow-y-auto, px-6 py-4, flex flex-col, gap-3):
+  System message (centered): 
+    Pill: "🎉 It's a Match! Chat unlocked." — bg #f0fdf4, forest text, border #bbf7d0
+  
+  Timestamp divider: "Today, 2:45 PM" centered tiny muted mono
+  
+  Brand message (left aligned):
+    Avatar circle 28px + bubble (bg white, border #e5e7eb, rounded-xl rounded-tl-none)
+    "Hi! We loved your profile. Would you be available for our spring campaign?"
+    Name above in forest mono tiny
+  
+  Creator message (right aligned):
+    Bubble (bg #111827, rounded-xl rounded-tr-none, white text)
+    "Thanks! I'm definitely interested. Can you share more about the deliverables?"
+  
+  Brand message:
+    "Of course! We need 3 Instagram reels showcasing our running shoes..."
+  
+  Creator message:
+    "Sounds great. Timeline works for me. Let's do it! 🎉"
+  
+  Timestamp: "2:52 PM"
+  
+  Brand message: "Amazing! We'll send over the contract details shortly."
+  
+  Latest message shows "seen" receipt mono tiny muted right-aligned
+
+MESSAGE INPUT BAR (white, border-top, px-6 py-3.5):
+  Flex row:
+  - Paperclip icon button (border #e5e7eb, rounded, 36px)
+  - Text input flex-1: "type a message..." placeholder, border #e5e7eb, rounded-lg px-4 py-2
+  - Send button: bg #3d6b45, white, rounded-lg, "send →" DM Mono tiny, 36px height
+
+EMPTY STATE (when no match selected):
+  Centered in right panel:
+  Two concentric circles (mist colors)
+  "select a match" Syne 800 1.1rem muted
+  "to start chatting" DM Sans 300 tiny muted
+
+═══════════════════════════════════════
+PAGE 4: ONBOARDING — /onboarding
+═══════════════════════════════════════
+
+FULL SCREEN white bg, centered content, min-h-screen
+
+TOP: matcha logo centered + step dots row
+Step dots (4 total): active = forest filled circle, inactive = mist circle, 
+completed = forest with checkmark
+Connected by thin lines between dots
+
+STEP 1 — Choose Your Side:
+"// step 01" mono muted + "Who are you?" Syne 800 2rem centered
+Subtext: DM Sans 300 muted centered
+
+Two large cards side by side (max-w-[600px] mx-auto, gap-4):
+BRAND CARD (white, border #e5e7eb, p-8, cursor-pointer):
+  - Selected state: border-2 #3d6b45, bg #f0fdf4
+  - "🏢" icon large
+  - "I'm a Brand" Syne 800 1.3rem ink
+  - "I need content creators for my campaigns" DM Sans 300 muted
+  - Feature list with forest "—" bullets:
+    "Post campaigns with real budgets"
+    "Browse matched creators"
+    "Chat only on mutual match"
+  - Bottom: forest pill "for businesses"
+
+CREATOR CARD (bg #111318, border #1e2028, p-8, cursor-pointer):
+  - Selected state: border-2 #c084fc
+  - "✨" icon large  
+  - "I'm a Creator" Syne 800 1.3rem white
+  - "I want to find paid brand deals" DM Sans 300 #8a8f9e
+  - Feature list with violet "—" bullets, text #c4c9d4:
+    "See full payout before swiping"
+    "Swipe through brand campaigns"
+    "Chat only when both say yes"
+  - Bottom: violet pill "for creators"
+
+"next →" button full-width below (disabled until selection, 
+enabled = bg #111827 white, disabled = bg #f0f0ed muted)
+
+STEP 2A — Brand Profile:
+"// step 02" + "Tell us about your brand" Syne 800
+
+Form fields (max-w-[480px] mx-auto, flex flex-col gap-4):
+- Company Name (text input)
+- Industry (dropdown: Fashion/Beauty/Sport/Food/Tech/Music/Other)
+- Website (text input, placeholder "https://")
+- Company Size (dropdown: 1-10/11-50/51-200/201-500/500+)
+- Monthly Budget Range (custom range slider):
+  Slider track: mist bg, forest filled portion
+  Thumb: forest circle
+  Value display: "$2,000 — $10,000" Syne 800 forest centered
+  Labels: "$500" left + "$50k+" right in mono muted
+
+Back + Next buttons (2-col)
+
+STEP 2B — Creator Profile:
+"// step 02" + "Set up your creator profile" Syne 800
+
+Form fields:
+- Display Name (text input)
+- Handle (text input, prefix "@" in input)
+- Niche multi-select chips:
+  Fashion / Sport / Food / Beauty / Music / Tech / Travel / Gaming
+  Selected chip: bg #3d6b45 white text
+  Unselected: bg white border #e5e7eb gray text
+  Rounded-full, DM Mono uppercase tiny, px-3 py-1
+- Follower Count (text input, placeholder "e.g. 125000")
+- Bio (textarea, 3 rows)
+
+STEP 3 — Preferences:
+"// step 03" + "Almost there." Syne 800
+
+Brand version:
+- "Target Creator Niches" multi-select chips (same style)
+- "Preferred Content Types" chips: Reel/TikTok/YouTube/Story/Blog
+- "Target Regions" chips: Global/US/EU/Asia/LATAM/MENA
+
+Creator version:
+- "Preferred Brand Types" chips
+- Min Budget Per Deal slider (same style, $500-$10k)
+- Availability toggle:
+  "Available for deals" — toggle switch (forest when on, mist when off)
+  Animated thumb slides left/right
+
+STEP 4 — Success Screen:
+Full centered, animated entrance
+
+Large animated circle:
+  Outer ring: mist, slow pulse animation
+  Middle ring: sage
+  Inner circle: forest
+  Center: white "✓" Syne 800 large
+
+"You're in." Syne 800 2.5rem ink, animated fade up
+"Welcome to Matcha" DM Sans 300 muted
+Small separator line (forest, 40px wide, centered)
+
+Two buttons:
+"go to dashboard →" bg #3d6b45 white (for brands)
+"explore deals →" bg #c084fc dark (for creators)
+Both full-width max-w-[320px] mx-auto, stacked with gap-2
+
+Confetti-style dots animation around the circle (small colored 
+circles floating up in forest/violet/emerald colors)
+
+═══════════════════════════════════════
+INTERACTION NOTES FOR FIGMA MAKE
+═══════════════════════════════════════
+- All form inputs: focus state shows forest green border (#3d6b45)
+- Dropdowns: custom styled, DM Mono text, forest check on selected
+- All interactive elements have hover + active states defined
+- Modals open with spring animation, close on backdrop click or ✕
+- Tab/filter switches use AnimatePresence for smooth crossfade
+- Swipe cards use drag gesture OR click buttons
+- Chat messages animate in from bottom on mount
+- Step transitions: slide from right on next, slide from left on back
+- Success screen elements stagger in with 150ms delays
+- Notification dropdown closes on outside click
+
+═══════════════════════════════════════
+SPACING SYSTEM
+═══════════════════════════════════════
+- Page max-width: 1100px centered
+- Section padding: px-8 py-12
+- Card padding: p-4 to p-6
+- Gap between cards: gap-3 to gap-4
+- No extra whitespace between page sections
+- Consistent border: 1px solid #e5e7eb (light) or #2a2a2a (dark)

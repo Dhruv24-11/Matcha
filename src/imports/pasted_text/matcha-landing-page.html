@@ -1,0 +1,110 @@
+Build a fully responsive landing page for "Matcha" — a Hinge-style influencer-brand matching app. 
+
+BRAND
+App name: Matcha. Tagline: "Brands meet creators. Mutually."
+Logo: "mat" in forest green #3d6b45, "cha" in violet #c084fc. Font: Syne 800.
+
+COLOR SYSTEM
+- Background: #ffffff
+- Ink (text): #111827
+- Forest green: #3d6b45 — brand primary, CTAs, business side
+- Sage: #a3c4a8 — hover states, tags
+- Mist: #f0f0ed — card backgrounds, dividers
+- Violet: #c084fc — creator side accent, secondary CTAs
+- Emerald: #34d399 — match success, payout numbers
+- Void: #0d0d0d — dark surfaces, creator cards
+- Card dark: #1c1c1e — swipe card background
+
+TYPOGRAPHY
+- Display / headings: Syne 800, tracking -0.04em, tight line-height 0.93
+- Body: DM Sans 300/400, line-height 1.85
+- Labels / tags / nav: DM Mono 400, uppercase, tracking 0.1–0.2em
+
+SECTIONS — build in this exact order, no gaps between sections:
+
+1. STICKY NAV
+- Left: logo "matcha" (mat=forest, cha=violet)
+- Center: three links in DM Mono uppercase — "how it works" "for brands" "for creators"
+- Right: two buttons — "brand" (bg #111827, white text) and "creator" (bg #c084fc, dark text)
+- White background, blur backdrop, 1px bottom border #e5e7eb
+
+2. HERO — two column grid, full viewport height
+LEFT COLUMN:
+- Small pill badge: pulsing green dot + "v1.0 — now in beta" in DM Mono, border #e5e7eb, rounded full
+- Giant headline in Syne 800: "brands" (ink), "meet" (forest green), "creators." (violet) — stacked, font size ~88px, line height 0.93
+- Body text in DM Sans 300: "A hinge-style app where brands post campaigns with real budgets and creators swipe deals with full payout visibility. Chat unlocks only on a mutual match."
+- Two CTA buttons side by side, no gap, bordered container: "i'm a brand →" (black bg, white text) + "i'm a creator →" (violet bg, dark text)
+- Three inline stats below: "$21B+" / "2-sided" / "0" with muted DM Mono labels underneath
+
+RIGHT COLUMN — 3D floating scene:
+- Top-left: White campaign card (brand side) with "CAMPAIGN #024" label, "Nike Running 2025" title, meta text, $4,200 + "3 matches" tags, "view →" dark button. Card has subtle 3D tilt on hover.
+- Center: Dark swipe card stack (3 stacked cards, perspective effect). Top card shows brand name in violet, title in white, payout in emerald ($4,200), meta in gray, two buttons: "skip ✕" (dark) and "accept ✓" (violet).
+- Bottom center: Dark pill badge with pulsing emerald dot and "chat unlocked — collab begins" in emerald DM Mono text.
+Subtle dot grid background on the hero section.
+
+3. SCROLLING TICKER
+- Infinite scroll marquee, light gray background #fafafa
+- Items alternating forest green / violet / gray, DM Mono uppercase tiny text
+- Items: "no cold outreach" "full payout upfront" "mutual match only" "chat unlocks on match" "swipe-first ux" "$21B market" "hinge for brand deals" "zero friction"
+- Each item separated by a vertical border
+
+4. HOW IT WORKS
+- White background
+- Section tag in DM Mono: "// how it works"
+- Headline in Syne 800: "three steps." + "zero friction." (zero friction in forest green)
+- Three equal columns in a bordered grid (1px border #e5e7eb):
+  - Col 1: "// 01 — brand" label, forest green ◈ icon, "Post a Campaign" heading in forest green, description text
+  - Col 2: "// 02 — creator" label, violet ◈ icon, "Swipe Through Deals" heading in violet, description text  
+  - Col 3: "// 03 — both" label, emerald ◈ icon, "Chat Unlocks" heading in emerald, description text
+  - On hover: colored top border animates in from left (scaleX), background shifts to #f9fafb
+
+5. DUAL SIDE — tabbed section
+- Light gray background #fafafa
+- Section tag + headline: "your side." + "your rules."
+- Tab switcher: "brand side" (active = black bg) / "creator side" (active = violet bg)
+- BRAND TAB (white bg, bordered):
+  Left: heading "Find the right creator. Fast." (Fast in forest green), body text, feature list with "—" bullets in forest green
+  Right: tilt-on-hover brand card + 3 stat cards (12 active, 4 matched, $18k spent)
+- CREATOR TAB (void #0d0d0d bg, dark border):
+  Left: heading "See the money first." (first in emerald), body text, feature list with "—" bullets in violet
+  Right: swipe card demo (same as hero)
+
+6. MATCH MOMENT
+- Dark background #111827
+- Section tag: "// the match moment"
+- Headline: "when both say yes," + "magic happens." (magic happens in emerald)
+- Four items in a row with operators between them:
+  - Brand card: dark surface, forest green border tint, forest label, white title, dark mono details
+  - "+" operator (animated breathing scale) + "mutual" label
+  - Creator card: dark surface, violet border tint, violet label, white title, dark mono details
+  - "=" operator
+  - Match card: dark surface, emerald border tint, pulsing emerald dot, "Matched!" in emerald, dark mono details
+- All cards have 3D tilt on hover
+
+7. CTA SECTION
+- White background
+- Giant stacked headline Syne 800 ~96px: "brands." (forest) / "creators." (violet) / "matched." (ink)
+- Small DM Mono label: "// join the waitlist — launching soon"
+- Three buttons: "join as a brand →" (black), "join as a creator →" (violet), "learn more" (outlined)
+
+8. FOOTER
+- Light gray #fafafa, 1px top border
+- Left: matcha logo
+- Center: "© 2025 matcha — hinge for brand deals ✦ built for hackathon" in tiny DM Mono gray
+- Right: "privacy · terms" in tiny DM Mono gray
+
+INTERACTIONS & ANIMATIONS
+- All cards: 3D mouse-tracking tilt (rotateX/rotateY spring physics)
+- Swipe cards: spring physics, stacked deck perspective, accept flies right with rotation, skip flies left
+- Match badge: pulsing dot animation
+- Section entries: fade up + slide on scroll enter
+- Hero headline: staggered word reveal on page load
+- Step cards: top border slides in from left on hover
+- Tab switcher: smooth crossfade between brand/creator panels
+- Stats pulse/breathe subtly
+
+SPACING
+- No extra padding between sections — sections stack flush
+- Section internal padding: 56px vertical, 48px horizontal
+- Max content width: 1100px centered
+- Grid gap in hero: 64px
